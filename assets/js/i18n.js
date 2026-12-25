@@ -150,9 +150,9 @@ window.I18N = {
     /* Réalisations */
     "work.eyebrow": "Réalisations",
     "work.title": "Les marques qui nous ont fait <em>confiance.</em>",
-    "work.lead": "Une sélection de références accompagnées par Brandini. Les études de cas détaillées arrivent bientôt.",
-    "work.soon": "Étude de cas à venir",
-    "work.personal": "Personal branding",
+    "work.lead": "Neuf projets, du premier trait au lancement : le problème, l'idée et ce que nous avons livré.",
+    "work.next": "D'autres études de cas",
+    "work.also": "Également accompagné :",
 
     /* Agence */
     "agency.eyebrow": "L'agence",
@@ -376,9 +376,9 @@ window.I18N = {
 
     "work.eyebrow": "Work",
     "work.title": "Brands that <em>trusted</em> us.",
-    "work.lead": "A selection of references supported by Brandini. Detailed case studies are coming soon.",
-    "work.soon": "Case study coming soon",
-    "work.personal": "Personal branding",
+    "work.lead": "Nine projects, from the first sketch to the launch: the problem, the idea and what we delivered.",
+    "work.next": "More case studies",
+    "work.also": "Also supported:",
 
     "agency.eyebrow": "Agency",
     "agency.title": "More than just a <em>boutique agency.</em>",
@@ -599,9 +599,9 @@ window.I18N = {
 
     "work.eyebrow": "أعمالنا",
     "work.title": "علامات تجارية <em>وثقت</em> بنا.",
-    "work.lead": "مختارات من المراجع التي رافقتها Brandini. دراسات الحالة المفصّلة قريبًا.",
-    "work.soon": "دراسة الحالة قريبًا",
-    "work.personal": "علامة شخصية",
+    "work.lead": "تسعة مشاريع من الرسم الأول إلى الإطلاق: المشكلة والفكرة وما سلّمناه.",
+    "work.next": "دراسات حالة أخرى",
+    "work.also": "رافقنا أيضًا:",
 
     "agency.eyebrow": "الوكالة",
     "agency.title": "أكثر من مجرد <em>وكالة بوتيك.</em>",

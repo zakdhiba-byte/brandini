@@ -202,6 +202,9 @@ __FLAGS__
       var k = el.getAttribute("data-i18n-ph"); var v = dict[k] != null ? dict[k] : fb[k];
       if (v != null) el.setAttribute("placeholder", v);
     });
+    if (lang === "en") document.querySelectorAll("img[data-alt-en]").forEach(function (im) {
+      im.setAttribute("alt", im.getAttribute("data-alt-en"));
+    });
     var t = document.body.getAttribute("data-title-" + lang) || document.body.getAttribute("data-title-en");
     if (t) document.title = t;
     var d = document.body.getAttribute("data-desc-" + lang) || document.body.getAttribute("data-desc-en");

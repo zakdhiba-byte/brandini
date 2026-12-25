@@ -6,9 +6,11 @@ Usage : python3 tools/build_pages.py   (puis python3 tools/build_media_hub.py)
 """
 from pathlib import Path
 
+import build_cases as cases
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://brandini.pro"
-V = "44"
+V = "45"
 FONTS = ("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700"
          "&family=Quicksand:wght@400;500;600;700&family=Baloo+Bhaijaan+2:wght@500;600;700"
          "&family=Tajawal:wght@400;500;700&display=swap")
@@ -84,19 +86,6 @@ def svc_card(i, cls="card"):
         </article>"""
 
 
-REFS = [
-    ("byLou", "B"), ("Somatrin / OTEC", "S"), ("Arganok", "A"), ("Tamazirt", "T"),
-    ("Dr. Oudrhiri Kamal", "O"), ("Arena Ville Verte", "A"), ("Rein Ace", "R"), ("Abdullah Alkhalifa", "A"),
-]
-
-
-def ref_card(name, mono, tag="work.soon"):
-    return f"""        <div class="ref">
-          <span class="ref-mono">{mono}</span>
-          <div><h3>{name}</h3><span data-i18n="{tag}"></span></div>
-        </div>"""
-
-
 # ----------------------------------------------------------------------------- Accueil
 HOME = f"""
   <section class="hero">
@@ -125,6 +114,8 @@ HOME = f"""
       </div>
     </div>
   </section>
+
+<!--WALL-->
 
   <section>
     <div class="container">
@@ -162,10 +153,8 @@ HOME = f"""
         </div>
         <p class="lead" data-i18n="workH.lead"></p>
       </div>
-      <div class="refs three">
-{ref_card("Arganok", "A")}
-{ref_card("byLou", "B")}
-{ref_card("Tamazirt", "T")}
+      <div class="case-grid">
+<!--CARDS:HOME-->
       </div>
       <div class="more-row"><a href="/work" class="btn btn-ghost"><span data-i18n="workH.all"></span> <span class="arrow">→</span></a></div>
     </div>
@@ -302,9 +291,10 @@ WORK = f"""
 
   <section style="padding-top:0">
     <div class="container">
-      <div class="refs">
-{chr(10).join(ref_card(n, m, "work.personal" if n == "Abdullah Alkhalifa" else "work.soon") for n, m in REFS)}
+      <div class="case-grid">
+<!--CARDS:ALL-->
       </div>
+      <p class="case-also"><span data-i18n="work.also"></span> Dr. Oudrhiri Kamal</p>
     </div>
   </section>
 {CTA}"""
@@ -540,7 +530,7 @@ PAGES = [
      "Discovery Call, 360° Strategic Session and Monthly Advisory: strategy beyond conversation.",
      "مكالمة استكشافية، جلسة استراتيجية 360° ومرافقة شهرية: الاستراتيجية أبعد من مجرد حوار."),
     ("work", "work", WORK, "Réalisations — Brandini", "Work — Brandini", "أعمالنا — Brandini",
-     "Les marques accompagnées par Brandini.", "Brands supported by Brandini.", "العلامات التجارية التي رافقتها Brandini."),
+     "Neuf études de cas Brandini : branding, rebranding et personal branding au Maroc, dans le Golfe et au Sénégal.", "Nine Brandini case studies: branding, rebranding and personal branding in Morocco, the Gulf and Senegal.", "تسع دراسات حالة من Brandini: بناء العلامات وإعادة بنائها والعلامات الشخصية في المغرب والخليج والسنغال."),
     ("agence", "agency", AGENCY, "L'agence — Brandini", "Agency — Brandini", "الوكالة — Brandini",
      "Plus qu'une simple agence boutique : mission, vision, équipe et histoire de Brandini.",
      "More than just a boutique agency: Brandini's mission, vision, team and story.",
@@ -559,9 +549,16 @@ def main():
     for slug, page, body, tfr, ten, tar, dfr, den, dar in PAGES:
         for lang, folder in (("fr", ROOT), ("ar", ROOT / "ar")):
             html = head(slug, page, tfr, ten, tar, dfr, den, dar, lang) + body + FOOT
+            html = (html.replace("<!--CARDS:HOME-->", cases.cards(lang, cases.HOME_CASES))
+                    .replace("<!--CARDS:ALL-->", cases.cards(lang))
+                    .replace("<!--WALL-->", cases.wall(lang)))
             if slug in ("404", "mentions-legales"):
                 html = html.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n  <meta name="theme-color"')
             (folder / f"{slug}.html").write_text(html, encoding="utf-8")
+            if slug == "work":  # /work et /work/ répondent tous les deux, à côté du dossier des études de cas
+                (folder / "work").mkdir(exist_ok=True)
+                (folder / "work" / "index.html").write_text(html, encoding="utf-8")
+    print(cases.build(head, FOOT, V), "pages d'études de cas")
     print(f"{len(PAGES)} pages × 2 langues (racine + /ar/)")
 
 

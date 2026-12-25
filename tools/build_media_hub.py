@@ -260,6 +260,7 @@ def build_home_block(arts):
 
 def build_sitemap(arts):
     base = ["/", "/services", "/consulting", "/work", "/agence", "/contact", "/media-hub/"] + [f"/media-hub/{a['slug']}" for a in arts]
+    base += sorted(f"/work/{f.stem}" for f in (ROOT / "tools" / "cases").glob("*.html"))
     urls = base + ["/ar" + u for u in base]
     body = "\n".join(f"  <url><loc>{SITE}{u}</loc></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(

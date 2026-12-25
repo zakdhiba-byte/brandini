@@ -34,3 +34,9 @@ Site vitrine statique de l'agence Brandini (HTML/CSS/JS + `contact.php`), biling
 - Polices : Comfortaa + Quicksand (latin), Baloo Bhaijaan 2 + Tajawal (arabe), en attendant les polices définitives de Ghita.
 - Menu : Accueil · Services · Consulting · Réalisations (/work) · L'agence · Media Hub · Contact.
 - Thème : marine par défaut ; bouton soleil/lune pour un thème clair sur fond blanc (`data-theme="light"`, mémorisé dans localStorage `brandini-theme`).
+
+## Études de cas (décembre 2026)
+- 9 études dans `/work/<slug>` (+ `/ar/work/<slug>`), générées par `tools/build_cases.py`, appelé par `build_pages.py`. Maquettes sources en anglais : `tools/cases/<slug>.html` ; textes FR/AR : `tools/cases/translations.json` (clé = texte anglais exact, le build s'arrête si une traduction manque).
+- Cartes, ordre, sélection de l'accueil (`HOME_CASES`) et mur d'images (`WALL`) : haut de `tools/build_cases.py`.
+- Images : `python3 tools/build_cases.py --images "<dossier>"` (WebP dans `assets/img/work/`). Ne pas recadrer, recolorer ni étirer. `abdullah-al-khlaifah-04.webp` est animée : ne pas la convertir.
+- `work/index.html` est une copie de `work.html` pour que `/work` et `/work/` répondent tous les deux.
