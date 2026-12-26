@@ -202,7 +202,6 @@ html[dir="rtl"] .deco-line { transform: translateY(-50%) scaleX(-1); }
 .case-svc { font-size: 14.5px; line-height: 1.5; color: var(--text-soft); }
 .case-more { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 15px; color: var(--yellow); }
 .case-more .arrow { display: inline-block; }
-.case-also { margin: 28px 0 0; color: var(--text-soft); }
 
 /* ---------- Mur d'images (accueil) : fondu enchaîné, images entières ---------- */
 .wall-section { padding: 0; }

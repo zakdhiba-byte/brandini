@@ -10,7 +10,7 @@ import build_cases as cases
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://brandini.pro"
-V = "45"
+V = "46"
 FONTS = ("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700"
          "&family=Quicksand:wght@400;500;600;700&family=Baloo+Bhaijaan+2:wght@500;600;700"
          "&family=Tajawal:wght@400;500;700&display=swap")
@@ -294,7 +294,6 @@ WORK = f"""
       <div class="case-grid">
 <!--CARDS:ALL-->
       </div>
-      <p class="case-also"><span data-i18n="work.also"></span> Dr. Oudrhiri Kamal</p>
     </div>
   </section>
 {CTA}"""
